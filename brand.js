@@ -130,6 +130,7 @@ const sector = emblem.querySelector('#sector');
 const stroke = emblem.querySelector('#check');
 const fill = emblem.querySelector('#fill');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const brandText = (zh, en) => document.documentElement.lang === 'en' ? en : zh;
 let frame = 0;
 
 // 光点只沿刻度移动，保持品牌图形和各层圆心对齐。
@@ -145,7 +146,7 @@ emblem.onpointermove = event => {
 emblem.onpointerleave = () => glint.classList.remove('lit');
 motion.onclick = () => {
   const paused = instrument.classList.toggle('paused');
-  motion.title = paused ? '继续走秒' : '暂停秒针';
+  motion.title = paused ? brandText('继续走秒', 'Resume the second hand') : brandText('暂停秒针', 'Pause the second hand');
   motion.setAttribute('aria-label', motion.title);
 };
 new IntersectionObserver(([entry]) => {
@@ -175,8 +176,9 @@ emblem.onclick = () => {
 function applyMotionPreference() {
   motion.hidden = reduced.matches;
   emblem.disabled = reduced.matches;
-  emblem.title = reduced.matches ? '' : '播放品牌动效';
-  emblem.setAttribute('aria-label', reduced.matches ? '断时标志' : '播放断时品牌动效');
+  emblem.title = reduced.matches ? '' : brandText('播放品牌动效', 'Play logo animation');
+  emblem.setAttribute('aria-label', reduced.matches ? brandText('断时标志', 'Quiet Fast logo') :
+    brandText('播放断时品牌动效', 'Play the Quiet Fast logo animation'));
   if (reduced.matches) {
     glint.classList.remove('lit');
     cancelAnimationFrame(frame);
